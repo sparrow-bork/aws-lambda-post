@@ -21,46 +21,15 @@ module "vpc" {
   enable_nat_gateway = false
 }
 
-# https://registry.terraform.io/modules/terraform-aws-modules/elasticache/aws/latest
-module "elasticache_redis" {
-  source = "terraform-aws-modules/elasticache/aws"
-
-  cluster_id               = "${var.name}-redis"
-  create_cluster           = true
-  create_replication_group = false
-
-  engine         = "redis"
-  engine_version = "7.0"
-  node_type      = "cache.t4g.micro"
-
-  vpc_id                 = module.vpc.vpc_id
-  subnet_ids             = module.vpc.elasticache_subnets
-  num_cache_nodes        = 1
-  az_mode                = "single-az"
-  create_parameter_group = false
-
-  maintenance_window = "sun:05:00-sun:09:00"
-  apply_immediately  = true
-
-
-  security_group_rules = {
-    ingress_vpc = {
-      # Default type is `ingress`
-      # Default port is based on the default engine port
-      description = "VPC traffic"
-      cidr_ipv4   = module.vpc.vpc_cidr_block
-    }
-  }
-}
-
 # https://registry.terraform.io/modules/terraform-aws-modules/lambda/aws/latest
 module "lambda_function" {
   source = "terraform-aws-modules/lambda/aws"
 
   function_name = "${var.name}-lambda"
   description   = "My awesome lambda function"
-  handler       = "index.lambda_handler"
-  runtime       = "nodejs20.x"
+
+  handler = "index.handler"
+  runtime = "nodejs20.x"
 
   source_path = "../src/lambda-function"
 

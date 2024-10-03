@@ -37,6 +37,7 @@ export const handler = async (event, context) => {
   }
 
   await client.disconnect();
+  console.log(value);
 
   // TODO implement
   const response = {

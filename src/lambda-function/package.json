@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "@aws-sdk/client-elasticache": "^3.665.0",
     "redis": "^4.7.0"
   }
 }

@@ -16,7 +16,7 @@ module "vpc" {
   manage_default_security_group = false
 
   enable_dns_hostnames = false
-  enable_dns_support   = false
+  enable_dns_support   = true
 
   enable_nat_gateway = false
 }
@@ -42,4 +42,16 @@ module "lambda_function" {
   vpc_security_group_ids = [module.vpc.default_security_group_id]
   vpc_subnet_ids         = module.vpc.intra_subnets
   attach_network_policy  = true
+
+  environment_variables = merge({
+    "AWS_ROLE_ARN" = "123"
+    },
+    var.enable_elasticache ? {
+      "REDIS_CLUSTER_MODE" = var.elasticache_cluster_mode
+      "REDIS_HOST"         = var.elasticache_cluster_mode ? module.elasticache_redis.replication_group_primary_endpoint_address : module.elasticache_redis.cluster_cache_nodes[0].address
+      "REDIS_USER"         = aws_elasticache_user.this.user_name
+      "REDIS_PASSWORD"     = "Password12345678"
+      "REDIS_PORT"         = "6379"
+    } : {},
+  )
 }

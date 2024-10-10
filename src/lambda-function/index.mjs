@@ -61,8 +61,6 @@ export const handler = async (event, context) => {
     console.log("event is empty")
   }
 
-  // // we want to reuse the connection
-  // await client.disconnect();
   console.log(value);
 
   // TODO implement

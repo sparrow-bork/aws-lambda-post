@@ -22,6 +22,7 @@ module "ec2" {
   }
 
   # https://medium.com/@unruly_mood/aws-ssm-sessions-root-non-root-access-57548268feb0
+  # https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-getting-started-ssm-user-permissions.html
   user_data_replace_on_change = true
   user_data                   = <<-EOT
     #!/bin/bash

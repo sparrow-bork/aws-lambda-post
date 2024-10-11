@@ -40,6 +40,22 @@ module "security_group_instance" {
   name        = "${var.name}-bastion"
   description = "Security Group for EC2 Instance Egress"
 
-  vpc_id       = module.vpc.vpc_id
-  egress_rules = ["https-443-tcp"]
+  vpc_id = module.vpc.vpc_id
+
+  egress_with_source_security_group_id = [
+    {
+      from_port                = 443
+      to_port                  = 443
+      protocol                 = "tcp"
+      description              = "To VPC endpoint"
+      source_security_group_id = module.security_group_vpce_ssm.security_group_id
+    },
+    {
+      from_port                = 6379
+      to_port                  = 6379
+      protocol                 = "tcp"
+      description              = "To ElastiCache Redis"
+      source_security_group_id = module.elasticache_redis.security_group_id
+    },
+  ]
 }

@@ -19,6 +19,8 @@ module "vpc" {
   enable_dns_support   = true
 
   enable_nat_gateway = false
+
+  default_security_group_name = "${var.name}-default-vpc"
 }
 
 # https://registry.terraform.io/modules/terraform-aws-modules/lambda/aws/latest
@@ -39,7 +41,7 @@ module "lambda_function" {
   architectures            = ["arm64"]
   compatible_architectures = ["arm64"]
 
-  vpc_security_group_ids = [module.vpc.default_security_group_id]
+  vpc_security_group_ids = [module.security_group_lambda.security_group_id]
   vpc_subnet_ids         = module.vpc.intra_subnets
   attach_network_policy  = true
 
@@ -54,4 +56,24 @@ module "lambda_function" {
       "REDIS_PORT"         = "6379"
     } : {},
   )
+}
+
+module "security_group_lambda" {
+  source  = "terraform-aws-modules/security-group/aws"
+  version = "~> 5.0"
+
+  name        = "${var.name}-lambda"
+  description = "Security Group for Lambda"
+
+  vpc_id = module.vpc.vpc_id
+
+  egress_with_source_security_group_id = [
+    {
+      from_port                = 6379
+      to_port                  = 6379
+      protocol                 = "tcp"
+      description              = "To ElastiCache Redis"
+      source_security_group_id = module.elasticache_redis.security_group_id
+    },
+  ]
 }

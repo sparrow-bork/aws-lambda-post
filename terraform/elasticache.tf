@@ -39,6 +39,14 @@ module "elasticache_redis" {
       description = "VPC traffic"
       cidr_ipv4   = module.vpc.vpc_cidr_block
     }
+    ec2_bastion = {
+      description                  = "From EC2"
+      referenced_security_group_id = module.security_group_instance.security_group_id
+    }
+    lambda = {
+      description                  = "From Lambda"
+      referenced_security_group_id = module.security_group_lambda.security_group_id
+    }
   }
 }
 

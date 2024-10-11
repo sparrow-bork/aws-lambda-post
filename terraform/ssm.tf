@@ -53,6 +53,14 @@ module "security_group_vpce_ssm" {
   name        = "${var.name}-ssm"
   description = "Security Group for SSM"
 
-  vpc_id        = module.vpc.vpc_id
-  ingress_rules = ["https-443-tcp"] # note: this did not get created
+  vpc_id = module.vpc.vpc_id
+  ingress_with_source_security_group_id = [
+    {
+      from_port                = 443
+      to_port                  = 443
+      protocol                 = "tcp"
+      description              = "From EC2"
+      source_security_group_id = module.security_group_instance.security_group_id
+    },
+  ]
 }

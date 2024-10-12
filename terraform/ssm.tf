@@ -4,7 +4,7 @@
 
 # https://github.com/gazoakley/terraform-aws-session-manager-settings/blob/master/main.tf
 resource "aws_ssm_document" "session_manager_prefs" {
-  name            = var.name
+  name            = "SSM-SessionManagerRunShell"
   document_type   = "Session"
   document_format = "JSON"
 

@@ -4,6 +4,6 @@ locals {
     useradd -m ssm-basic
     passwd -d ssm-basic
     usermod -a -G adm ssm-basic
-    echo "#User rules for ssm-user" > /etc/sudoers.d/ssm-agent-users
+    # echo "#User rules for ssm-user" > /etc/sudoers.d/ssm-agent-users
   EOT
 }

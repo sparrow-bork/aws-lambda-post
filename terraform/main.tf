@@ -8,7 +8,6 @@ module "vpc" {
   intra_subnets       = ["10.0.1.0/24"]
   private_subnets     = ["10.0.11.0/24"]
   elasticache_subnets = ["10.0.21.0/24"]
-  public_subnets      = ["10.0.31.0/24"]
 
   create_database_subnet_group  = false
   manage_default_network_acl    = false

@@ -8,7 +8,6 @@ data "aws_ami" "amazon_linux" {
     name = "name"
 
     values = [
-      #   "amzn2-ami-hvm-*-x86_64-gp2",
       "al2023-ami-2023.5.20241001.1-kernel-6.1-arm64",
     ]
   }

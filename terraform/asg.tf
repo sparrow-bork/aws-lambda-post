@@ -41,6 +41,7 @@ module "autoscaling" {
     CustomIamRole = "Yes"
   }
   iam_role_policies = {
+    # https://docs.aws.amazon.com/systems-manager/latest/userguide/getting-started-add-permissions-to-existing-profile.html
     AmazonSSMManagedInstanceCore = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
   }
 

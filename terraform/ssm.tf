@@ -39,7 +39,7 @@ resource "aws_vpc_endpoint" "this" {
   for_each = var.enable_vpce ? toset(var.vpce_services) : toset([])
 
   vpc_id              = module.vpc.vpc_id
-  service_name        = "com.amazonaws.us-east-1.${each.value}"
+  service_name        = "com.amazonaws.${data.aws_region.current.name}.${each.value}"
   subnet_ids          = [element(module.vpc.intra_subnets, 0)]
   vpc_endpoint_type   = "Interface"
   private_dns_enabled = true

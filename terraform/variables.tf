@@ -29,3 +29,36 @@ variable "vpce_services" {
   type        = list(string)
   default     = []
 }
+
+variable "asg_min_size" {
+  description = "Min size for ASG"
+  type        = number
+  default     = 0
+
+  validation {
+    condition     = var.asg_min_size <= var.asg_max_size
+    error_message = "asg_min_size cannot be larger than asg_max_size"
+  }
+
+  validation {
+    condition     = var.asg_min_size <= var.asg_desired_cacpacity
+    error_message = "asg_min_size cannot be larger than asg_desired_capacity"
+  }
+}
+
+variable "asg_max_size" {
+  description = "Max size for ASG"
+  type        = number
+  default     = 0
+
+  validation {
+    condition     = var.asg_max_size >= var.asg_desired_cacpacity
+    error_message = "asg_max_size cannot be smaller than asg_desired_capacity"
+  }
+}
+
+variable "asg_desired_cacpacity" {
+  description = "Desired capacity for ASG"
+  type        = number
+  default     = 0
+}

@@ -13,6 +13,7 @@ module "elasticache_redis" {
   engine_version = "7.1"
   node_type      = "cache.t4g.micro"
 
+  # note: this is available only in cluster mode (no support if on standalone mode)
   user_group_ids = [aws_elasticache_user_group.this.user_group_id]
 
   vpc_id                     = module.vpc.vpc_id
@@ -33,12 +34,6 @@ module "elasticache_redis" {
   apply_immediately  = true
 
   security_group_rules = {
-    ingress_vpc = {
-      # Default type is `ingress`
-      # Default port is based on the default engine port
-      description = "VPC traffic"
-      cidr_ipv4   = module.vpc.vpc_cidr_block
-    }
     ec2_bastion = {
       description                  = "From EC2"
       referenced_security_group_id = module.security_group_instance.security_group_id

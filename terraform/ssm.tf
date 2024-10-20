@@ -25,10 +25,10 @@ resource "aws_ssm_document" "session_manager_prefs" {
 
       runAsEnabled       = true
       runAsDefaultUser   = "ssm-basic"
-      idleSessionTimeout = "60" # in minutes; 1-60
-      maxSessionDuration = "30" # in minutes; 1-1440
+      idleSessionTimeout = "10" # in minutes; 1-60
+      maxSessionDuration = "20" # in minutes; 1-1440
       shellProfile = {
-        linux = "pwd;ls" # set of linux commands to run when linux session is started
+        linux = "cd ~" # set of linux commands to run when linux session is started
       }
     }
   })

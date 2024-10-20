@@ -11,7 +11,7 @@ module "autoscaling" {
   use_name_prefix = false
   instance_name   = "${var.name}-bastion"
 
-  ignore_desired_capacity_changes = false
+  ignore_desired_capacity_changes = var.asg_ignore_desired_capacity_changes
 
   min_size                  = var.asg_min_size
   max_size                  = var.asg_max_size
@@ -26,8 +26,8 @@ module "autoscaling" {
   launch_template_description = "${var.name} launch template"
   update_default_version      = true
 
-  image_id          = data.aws_ami.amazon_linux.id
-  instance_type     = "t4g.micro"
+  image_id          = var.asg_ec2_ami
+  instance_type     = var.asg_instance_size
   user_data         = base64encode(local.user_data)
   ebs_optimized     = true
   enable_monitoring = true

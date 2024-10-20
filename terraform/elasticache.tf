@@ -9,9 +9,9 @@ module "elasticache_redis" {
   cluster_mode_enabled     = var.elasticache_cluster_mode
   create_replication_group = var.elasticache_cluster_mode
 
-  engine         = "redis"
-  engine_version = "7.1"
-  node_type      = "cache.t4g.micro"
+  engine         = var.elasticache_engine
+  engine_version = var.elasticache_engine_version
+  node_type      = var.elasticache_node_type
 
   # note: this is available only in cluster mode (no support if on standalone mode)
   user_group_ids = [aws_elasticache_user_group.this.user_group_id]

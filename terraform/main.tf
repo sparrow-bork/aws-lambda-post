@@ -2,12 +2,12 @@ module "vpc" {
   source = "terraform-aws-modules/vpc/aws"
 
   name = "${var.name}-vpc"
-  cidr = "10.0.0.0/16"
+  cidr = var.vpc_cidr
 
-  azs                 = ["us-east-1a"]
-  intra_subnets       = ["10.0.1.0/24"]
-  private_subnets     = ["10.0.11.0/24"]
-  elasticache_subnets = ["10.0.21.0/24"]
+  azs                 = var.azs
+  intra_subnets       = var.intra_subnets
+  private_subnets     = var.private_subnets
+  elasticache_subnets = var.elasticache_subnets
 
   create_database_subnet_group  = false
   manage_default_network_acl    = false
